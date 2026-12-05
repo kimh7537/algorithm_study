@@ -4,25 +4,34 @@ using namespace std;
 
 vector<int> solution(vector<int> sequence, int k) {
     int n = sequence.size();
-    int l = 0;
-    long long sum = 0;
-    int mn = 1e9;          // 지금까지 찾은 가장 짧은 길이
-    int first = 0, second = 0;
+    int l = 0, r = 0;
+    int sum = sequence[0];   // 현재 구간 [l, r]의 합
+    int mn = 1e9;
+    vector<int> answer(2);
 
-    for(int r = 0 ; r < n ; r++){
-        sum += sequence[r];              // 오른쪽 원소 추가
-
-        while(sum > k){                  // k보다 크면 왼쪽 원소 제거
+    while(r < n){
+        if(sum < k){
+            // 합이 작으면 → 오른쪽으로 늘린다
+            r++;
+            if(r < n) sum += sequence[r];
+        }
+        else if(sum > k){
+            // 합이 크면 → 왼쪽을 줄인다
             sum -= sequence[l];
             l++;
         }
-
-        if(sum == k && r - l < mn){      // 더 짧을 때만 갱신
-            mn = r - l;
-            first = l;
-            second = r;
+        else{
+            // 합이 k면 → 길이 비교 후 기록
+            if(r - l < mn){
+                mn = r - l;
+                answer[0] = l;
+                answer[1] = r;
+            }
+            // 다음 구간을 찾기 위해 왼쪽을 줄인다
+            sum -= sequence[l];
+            l++;
         }
     }
 
-    return {first, second};
+    return answer;
 }
