@@ -2,29 +2,25 @@
 
 using namespace std;
 
-int temp;
-
 string solution(string s) {
-    string answer = "";
-    
+    int idx = 0;   // 단어 안에서의 인덱스
+
     for(int i = 0 ; i < s.size() ; i++){
-        if(s[i] == ' ') {
-            temp = 0;
-            answer += " ";
+        if(s[i] == ' '){
+            idx = 0;
             continue;
         }
-        if(temp % 2 == 0) {
-            // cout << s[i] << "\n";
-            // cout << s[i] - 32 << "\n";
-            if(s[i] >= 97) answer += (s[i] - 32);
-            else answer += s[i];
-        }else if(temp % 2 != 0){
-            if(s[i] < 97) answer += (s[i] + 32);
-            else answer += s[i];
+
+        if(idx % 2 == 0){
+            // 짝수 → 대문자로 (소문자일 때만 변환)
+            if(s[i] >= 'a' && s[i] <= 'z') s[i] = s[i] - 32;
+        }else{
+            // 홀수 → 소문자로 (대문자일 때만 변환)
+            if(s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + 32;
         }
-        temp++;
+
+        idx++;
     }
-    
-    cout << answer << "\n";
-    return answer;
+
+    return s;
 }
