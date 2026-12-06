@@ -2,33 +2,29 @@
 
 using namespace std;
 
+int temp;
+
 string solution(string s) {
     string answer = "";
-    int temp = 0;
-    for(int i = 0 ; i < s.length() ; i++){
+    
+    for(int i = 0 ; i < s.size() ; i++){
         if(s[i] == ' ') {
             temp = 0;
-            answer += ' ';
+            answer += " ";
             continue;
         }
-        
-        if(temp % 2 == 0){
-            if('a' <= s[i] && s[i] <= 'z'){
-                answer += (s[i] - 32);
-            }else{
-                answer += s[i];
-            }
-            
-        }else{
-            if('A' <= s[i] && s[i] <= 'Z'){
-                answer += (s[i] + 32);
-            }else{
-                answer += s[i];
-            }
+        if(temp % 2 == 0) {
+            // cout << s[i] << "\n";
+            // cout << s[i] - 32 << "\n";
+            if(s[i] >= 97) answer += (s[i] - 32);
+            else answer += s[i];
+        }else if(temp % 2 != 0){
+            if(s[i] < 97) answer += (s[i] + 32);
+            else answer += s[i];
         }
         temp++;
-        
     }
     
+    cout << answer << "\n";
     return answer;
 }
