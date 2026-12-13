@@ -5,8 +5,8 @@ using namespace std;
 vector<int> solution(int brown, int yellow) {
     vector<int> answer;
     
-    for(int i = 1 ; i <= 2000000 ; i++){
-        for(int j = i ; j <= 2000000 ; j++){
+    for(int i = 1 ; i <= yellow ; i++){
+        for(int j = i ; j <= yellow ; j++){
             if(i * j == yellow){
                 if(2 * (i + j) + 4 == brown){
                     answer.push_back(j + 2);
