@@ -1,6 +1,5 @@
-#include <vector>
-#include <deque>
-#include <numeric>
+#include <bits/stdc++.h>
+
 using namespace std;
 
 int solution(vector<int> queue1, vector<int> queue2) {
