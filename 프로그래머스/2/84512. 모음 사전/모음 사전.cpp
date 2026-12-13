@@ -4,38 +4,26 @@ using namespace std;
 
 char arr[5] = {'A', 'E', 'I', 'O', 'U'};
 string s;
-int cnt, cnt2, flag;
+int cnt, flag;                      // ① cnt2 삭제
 
 void check(string word){
     if(word == s){
-        // cout << "word : " << word << "\n";
         flag = 1;
         return;
     }
-    if(word.size() >= 5) return;
-    if(flag == 1){
-        return;
-    }
-    
+    if(word.size() >= 5) return;    // ② 여기 있던 if(flag == 1) return; 삭제
+
     for(int i = 0 ; i < 5 ; i++){
-        if(flag == 1) break;
+        if(flag == 1) break;        // 멈추는 조건은 여기 하나로 충분
         cnt++;
         word += arr[i];
-        // cout << "word1 : " << word << "\n";
-        // cout << "cnt : " << cnt << "\n";
         check(word);
-        // cout << "flag : " << flag << "\n";
         word.pop_back();
-        // cout << "word2 : " << word << "\n";
     }
-    
 }
 
 int solution(string word) {
-    int answer = 0;
     s = word;
-    // cout << s << "\n";
     check("");
-    answer = cnt;
-    return answer;
+    return cnt;                     // ③ answer 변수 없이 바로 반환
 }
