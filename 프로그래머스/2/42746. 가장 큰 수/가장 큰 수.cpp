@@ -5,7 +5,17 @@ using namespace std;
 vector<string> v;
 
 bool cmp(string a, string b){
-    return a + b > b + a;
+    if(a[0] == b[0]){
+        int len = a.size() + b.size();
+        for(int i = 0 ; i < len ; i++){
+            char one = a[i % a.size()];
+            char two = b[i % b.size()];
+            if(one != two){
+                return one > two;
+            }
+        }
+    }
+    return a > b;
 }
 
 string solution(vector<int> numbers) {
