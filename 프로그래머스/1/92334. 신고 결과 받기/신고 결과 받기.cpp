@@ -29,18 +29,18 @@ vector<int> solution(vector<string> id_list, vector<string> report, int k) {
         // cout << sp[0] << " " << sp[1] << "\n";
         for(int i = 0 ; i < id_list.size() ; i++){
             if(id_list[i] == sp[0]){
-                //if(find(mp[i].begin(), mp[i].end(), sp[1]) == mp[i].end()) break;
+                if(find(mp[i].begin(), mp[i].end(), sp[1]) != mp[i].end()) break;
                 // cout << "idx : " << i << "\n";
-                for(auto it : mp[i]){
-                    if(it == sp[1]) flag = 1;
-                }
-                if(flag == 0){
+                // for(auto it : mp[i]){
+                //     if(it == sp[1]) flag = 1;
+                // }
+                // if(flag == 0){
                     mp[i].push_back(sp[1]);
                     m[sp[1]] += 1;   
-                }
+                // }
             }
         }
-        flag = 0;
+        // flag = 0;
     }
     
 //     for(int i = 0 ; i < id_list.size() ; i++){
