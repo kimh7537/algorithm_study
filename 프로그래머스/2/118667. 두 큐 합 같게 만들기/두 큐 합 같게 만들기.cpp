@@ -2,35 +2,50 @@
 
 using namespace std;
 
+deque<long long> dq1;
+deque<long long> dq2;
+
 int solution(vector<int> queue1, vector<int> queue2) {
-    deque<long long> q1(queue1.begin(), queue1.end());
-    deque<long long> q2(queue2.begin(), queue2.end());
-
-    long long tot1 = accumulate(q1.begin(), q1.end(), 0LL);
-    long long tot2 = accumulate(q2.begin(), q2.end(), 0LL);
-
-    if ((tot1 + tot2) % 2 != 0) return -1;   // 홀수면 불가능
-
-    int limit = 2 * (queue1.size() + queue2.size());
-
-    for (int answer = 0; answer <= limit; answer++) {
-        if (tot1 == tot2) return answer;
-
-        if (tot1 > tot2) {
-            if (q1.empty()) break;
-            long long t = q1.front();
-            q1.pop_front();
-            q2.push_back(t);
-            tot1 -= t;
-            tot2 += t;
-        } else {
-            if (q2.empty()) break;
-            long long t = q2.front();
-            q2.pop_front();
-            q1.push_back(t);
-            tot2 -= t;
-            tot1 += t;
-        }
+    int answer = 0;
+    
+    for(auto it : queue1){
+        dq1.push_back(it);
     }
-    return -1;
+    for(auto it : queue2){
+        dq2.push_back(it);
+    }
+    
+    
+    long long num1 = (long long)accumulate(queue1.begin(), queue1.end(), 0LL);
+    long long num2 = (long long)accumulate(queue2.begin(), queue2.end(), 0LL);
+    
+    // cout << num1 << " " << num2 << "\n";
+    
+    int cnt = queue1.size() * 3;  
+    
+    long long temp = 0LL;
+    while(cnt){
+        if(num1 == num2){
+            break;
+        }
+        if(num1 > num2){
+            temp = dq1.front();
+            dq1.pop_front();
+            dq2.push_back(temp);
+            num1 -= temp;
+            num2 += temp;
+        }else if(num1 < num2){
+            temp = dq2.front();
+            dq2.pop_front();
+            dq1.push_back(temp);
+            num1 += temp;
+            num2 -= temp;
+        }
+        answer++;
+        cnt--;
+    }
+    
+     if(num1 != num2) answer = -1; 
+    
+    return answer;
 }
