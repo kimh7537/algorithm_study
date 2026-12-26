@@ -3,18 +3,21 @@
 using namespace std;
 
 vector<int> solution(vector<int> prices) {
-    vector<int> answer;
+    int n = prices.size();
+    vector<int> answer(n);
+    stack<int> stk;                     // 아직 안 떨어진 시점의 "인덱스"
 
-    for(int i = 0 ; i < prices.size() ; i++){
-        int num = prices[i];
-        int cnt = 0;
-        for(int j = i + 1 ; j < prices.size() ; j++){
-            cnt++;                      // ★ 1초 지남 (떨어지는 순간도 포함)
-            if(num > prices[j]){
-                break;                  // ★ 떨어졌으면 멈춤
-            }
+    for(int i = 0 ; i < n ; i++){
+        while(!stk.empty() && prices[stk.top()] > prices[i]){
+            answer[stk.top()] = i - stk.top();      // 지금 떨어짐 → 걸린 시간 확정
+            stk.pop();
         }
-        answer.push_back(cnt);
+        stk.push(i);
+    }
+
+    while(!stk.empty()){                // 끝까지 안 떨어진 것들
+        answer[stk.top()] = n - 1 - stk.top();
+        stk.pop();
     }
     return answer;
 }
