@@ -4,20 +4,29 @@ using namespace std;
 
 vector<int> solution(vector<int> prices) {
     int n = prices.size();
-    vector<int> answer(n);
-    stack<int> stk;                     // 아직 안 떨어진 시점의 "인덱스"
-
-    for(int i = 0 ; i < n ; i++){
-        while(!stk.empty() && prices[stk.top()] > prices[i]){
-            answer[stk.top()] = i - stk.top();      // 지금 떨어짐 → 걸린 시간 확정
-            stk.pop();
+    vector<int> answer(n, 0);
+    stack<int> stk;
+    
+    for(int idx = 0 ; idx < prices.size() ; idx++){
+        while(!stk.empty()){
+            int before = stk.top();
+            if(prices[before] > prices[idx]){
+                answer[before] = idx - before;
+                stk.pop();
+            }else{
+                break;
+            }
         }
-        stk.push(i);
+        
+        stk.push(idx);
     }
-
-    while(!stk.empty()){                // 끝까지 안 떨어진 것들
-        answer[stk.top()] = n - 1 - stk.top();
+    
+    int num = prices.size() - 1;
+    while(!stk.empty()){
+        int t = stk.top();
+        answer[t] = num - t;
         stk.pop();
     }
+    
     return answer;
 }
